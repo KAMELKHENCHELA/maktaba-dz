@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم المتقدمة • Maktba.DZ Admin</title>
+
+    <!-- Fonts & CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <script src="js/i18n.js"></script>
+    <script src="js/fix-icons.js" defer></script>
+
+    <style>
+        .admin-sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .admin-main {
+            margin-right: 260px;
+            padding: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-val {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tag-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .admin-logo-text {
+            font-size: 1.5rem;
+        }
+
+        .export-btn {
+            border-radius: 12px;
+        }
+
+        .stat-trend-text {
+            font-size: 0.8rem;
+        }
+
+        .tag-processing {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white">
+    <div class="admin-sidebar">
+        <h2 class="fw-black mb-4 admin-logo-text">Maktba.<span class="text-primary">Admin</span></h2>
+        <nav class="d-flex flex-column gap-2">
+            <a href="#" class="nav-link active"><i class="fas fa-chart-line me-2"></i> الإحصائيات</a>
+            <a href="#" class="nav-link"><i class="fas fa-users me-2"></i> إدارة المستخدمين</a>
+            <a href="#" class="nav-link"><i class="fas fa-book me-2"></i> إدارة المخزون</a>
+            <a href="#" class="nav-link"><i class="fas fa-shopping-cart me-2"></i> الطلبات</a>
+            <a href="#" class="nav-link"><i class="fas fa-ticket-alt me-2"></i> الكوبونات</a>
+        </nav>
+    </div>
+
+    <main class="admin-main">
+        <header class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-black m-0">مرحباً، المسؤول 👋</h1>
+                <p class="text-muted m-0">إليك تقرير المبيعات والنشاط لليوم.</p>
+            </div>
+            <button class="btn btn-primary px-4 py-2 export-btn">تصدير التقارير <i
+                    class="fas fa-download ms-2"></i></button>
+        </header>
+
+        <section class="admin-grid">
+            <div class="stat-card">
+                <span class="text-muted">إجمالي المبيعات</span>
+                <span class="stat-val" id="totalRevenue">... دج</span>
+                <span class="text-success stat-trend-text"><i class="fas fa-arrow-up"></i> تحديث تلقائي</span>
+            </div>
+            <div class="stat-card">
+                <span class="text-muted">طلبات اليوم</span>
+                <span class="stat-val" id="totalOrdersCount">...</span>
+            </div>
+            <div class="stat-card">
+                <span class="text-muted">الشركاء المسجلين</span>
+                <span class="stat-val" id="totalPartnersCount">...</span>
+            </div>
+            <div class="stat-card">
+                <span class="text-muted">إجمالي الكتب</span>
+                <span class="stat-val" id="totalBooksCount">...</span>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="fw-bold mb-3">آخر الطلبات</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>الزبون</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ORD-8821</td>
+                        <td>أحمد بن علي</td>
+                        <td>4,500 دج</td>
+                        <td><span class="tag tag-success">تم التوصيل</span></td>
+                        <td>05/03/2026</td>
+                    </tr>
+                    <tr>
+                        <td>#ORD-8820</td>
+                        <td>سارة محمد</td>
+                        <td>3,200 دج</td>
+                        <td><span class="tag tag-processing">قيد
+                                المعالجة</span></td>
+                        <td>05/03/2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Firebase Scripts (Harmonized to 10.8.0) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script type="module" src="js/helpers.js"></script>
+    <script type="module" src="js/connection-handler.js"></script>
+    <script type="module" src="js/firebase-init.js"></script>
+    <script src="js/admin-logic.js"></script>
+    <script>
+        if (window.applyTranslations) window.applyTranslations();
+    </script>
+</body>
+
+</html>

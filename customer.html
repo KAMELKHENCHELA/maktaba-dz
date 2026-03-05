@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!-- i18n Logic -->
+<script src="js/i18n.js"></script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Maktba.DZ • تجربة تسوق عصرية</title>
+
+    <!-- SEO & Open Graph -->
+    <meta name="description"
+        content="استعرض الآلاف من الكتب، قارن بين المكتبات، واطلب كتبك المفضلة مع خدمة التوصيل في الجزائر.">
+    <meta property="og:title" content="Maktba.DZ • سوق الكتب الرقمي">
+    <meta property="og:description" content="تجربة تسوق فريدة لمحبي الكتب في الجزائر. كل ما تحتاجه في مكان واحد.">
+    <meta property="og:image" content="https://maktabat-dz.web.app/assets/og-marketplace.jpg">
+    <meta property="og:url" content="https://maktabat-dz.web.app/customer.html">
+    <meta property="og:type" content="website">
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BookStore",
+      "name": "سوق Maktba.DZ",
+      "description": "سوق رقمي للكتب يجمع أفضل المكتبات في الجزائر",
+      "url": "https://maktabat-dz.web.app/customer.html",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "DZ"
+      }
+    }
+    </script>
+
+    <!-- Meta -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/icon-512.png">
+    <meta name="description" content="منصة مكتبات الجزائر - البحث والطلب والدفع في مكان واحد">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@300;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="index.css?v=2026.3">
+
+    <style>
+        /* Feature specific overrides for customer */
+        .featured-banner {
+            margin: 0 24px 32px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, #4338ca 100%);
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .featured-banner::after {
+            content: '📚';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .featured-banner h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .featured-banner p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            max-width: 200px;
+        }
+
+        .banner-btn {
+            background: white;
+            color: var(--primary);
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+        }
+
+        .location-bubble {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .location-bubble i {
+            color: var(--accent);
+        }
+
+        .primary-indicator {
+            background: var(--primary);
+        }
+
+        .search-action-btn {
+            position: absolute;
+            left: 6px;
+            width: 42px;
+            height: 42px;
+        }
+
+        .relative-nav {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🔄 Loading State -->
+    <div class="loading-screen" id="appLoader">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- ⬅️ Back Button -->
+    <div class="back-btn-float" onclick="window.location.href='index.html'" title="Back">
+        <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- 🌍 Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ar" onclick="switchLanguage('ar')">AR</button>
+        <button class="lang-btn" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+        <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <!-- 📱 App Shell -->
+    <div class="app-shell">
+        <!-- 🔝 Header -->
+        <header class="app-header">
+            <div class="nav-top">
+                <div class="brand">
+                    <div class="brand-logo"><i class="fas fa-book"></i></div>
+                    <div class="brand-info">
+                        <h1 id="userName">Maktba.DZ</h1>
+                        <div class="location-bubble">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="userLocation" data-i18n="algeria">الجزائر العاصمة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="icon-btn" id="notif-btn">
+                    <i class="far fa-bell"></i>
+                    <div class="cart-indicator primary-indicator">1</div>
+                </div>
+            </div>
+
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="globalSearch" placeholder="ابحث عن كتاب، مؤلف، أو مكتبة..."
+                    data-i18n="search_placeholder">
+                <div class="icon-btn search-action-btn">
+                    <i class="fas fa-sliders"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- 🍟 Categories -->
+        <div class="categories-scroller" id="categoryTabs">
+            <div class="chip active" data-cat="all" data-i18n="all">الكل</div>
+            <div class="chip" data-cat="literature" data-i18n="lit">روايات</div>
+            <div class="chip" data-cat="tech" data-i18n="tech">تكنولوجيا</div>
+            <div class="chip" data-cat="religion" data-i18n="religion">دين</div>
+            <div class="chip" data-cat="kids" data-i18n="kids">أطفال</div>
+            <div class="chip" data-cat="history" data-i18n="history">تاريخ</div>
+        </div>
+
+        <!-- 📖 Main Content -->
+        <main class="app-content">
+            <!-- Featured Banner -->
+            <div class="featured-banner">
+                <h2>أسبوع القراءة</h2>
+                <p>تخفيضات تصل لـ 40% على الكتب العلمية</p>
+                <button class="banner-btn">اكتشف العروض</button>
+            </div>
+
+            <!-- Best Sellers -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="best_sellers">الأكثر طلباً</h2>
+                    <a href="#" class="section-link" data-i18n="all">عرض الكل</a>
+                </div>
+                <div class="books-grid" id="booksList">
+                    <!-- Template Item -->
+                    <div class="book-card">
+                        <div class="book-badge">New</div>
+                        <div class="book-cover-wrapper">
+                            <img src="https://via.placeholder.com/200x300?text=Book+1" class="book-cover" alt="Book">
+                        </div>
+                        <div class="book-info">
+                            <h3>رواية الطريق</h3>
+                            <span class="author">كورماك مكارثي</span>
+                            <div class="book-footer">
+                                <span class="price">1,200 دج</span>
+                                <div class="add-btn"><i class="fas fa-plus"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Loading skeleton state -->
+                    <div id="loadingSkeletons"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ⚓ Bottom Nav -->
+        <nav class="bottom-bar">
+            <a href="#" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-search"></i>
+                <span>استكشف</span>
+            </a>
+            <a href="#" class="nav-link relative-nav">
+                <i class="fas fa-shopping-bag"></i>
+                <div class="cart-indicator">0</div>
+                <span>الطلبات</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>حسابي</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- 🛍️ Checkout Modal -->
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="checkout_title">إتمام الطلب</h3>
+                <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+            </div>
+            <form id="checkoutForm"
+                onsubmit="event.preventDefault(); window.handleOrderSubmission(this, document.getElementById('confirmOrderBtn'))">
+                <div class="modal-body">
+                    <div id="orderSummary" class="order-summary-box mb-4">
+                        <p class="text-muted small mb-1" data-i18n="ordering_book">أنت تطلب:</p>
+                        <h4 id="checkoutBookTitle" class="mb-0">...</h4>
+                        <p id="checkoutBookPrice" class="text-primary fw-bold">... دج</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="customerName" data-i18n="full_name">الاسم الكامل</label>
+                            <input type="text" id="customerName" class="modern-input" placeholder="مثال: أحمد محمد"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label for="customerPhone" data-i18n="phone">رقم الهاتف</label>
+                            <input type="tel" id="customerPhone" class="modern-input" placeholder="0XXXXXXXXX" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="customerWilaya" data-i18n="wilaya">الولاية</label>
+                            <select id="customerWilaya" class="modern-select" required>
+                                <option value="الجزائر">الجزائر العاصمة</option>
+                                <option value="وهران">وهران</option>
+                                <option value="قسنطينة">قسنطينة</option>
+                                <option value="سطيف">سطيف</option>
+                                <!-- Map more as needed -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="confirmOrderBtn" class="btn-modern w-100">
+                        <span data-i18n="confirm_order">تأكيد الطلب الآن</span>
+                        <i class="fas fa-check-circle"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase Compat SDK (Unified 10.8.0) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <!-- App Logic -->
+    <script type="module" src="js/helpers.js?v=2026.1.7"></script>
+    <script type="module" src="js/connection-handler.js?v=2026.1.7"></script>
+    <script type="module" src="js/firebase-init.js?v=2026.1.7"></script>
+    <script type="module" src="js/marketplace.js?v=2026.1.7"></script>
+    <script src="js/create-order.js?v=2026.1.7"></script>
+
+    <script type="module">
+        import { storage } from './js/helpers.js';
+
+        // 🖼️ Handling UI Transitions
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('appLoader');
+
+            // Safety timeout
+            setTimeout(() => {
+                if (loader && loader.style.display !== 'none') {
+                    loader.style.pointerEvents = 'none';
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }
+            }, 3000);
+
+            if (loader) {
+                loader.style.pointerEvents = 'none';
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }
+        });
+
+        // 🛠️ Global Modal Helper
+        window.closeModal = function (id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        };
+
+        // 🏷️ Category Selection
+        const chips = document.querySelectorAll('.chip');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+        });
+
+        // 👤 Loading User State
+        const partnerName = storage.get('currentPartnerName');
+        if (partnerName) {
+            const userNameEl = document.getElementById('userName');
+            if (userNameEl) userNameEl.textContent = partnerName;
+        }
+    </script>
+    <script src="js/user-features.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/fix-icons.js" defer></script>
+    <script>
+        if (window.applyTranslations) window.applyTranslations();
+    </script>
+    <script src="pwa-install-button.js"></script>
+</body>
+
+</html>

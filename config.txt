@@ -1,0 +1,11 @@
+﻿{
+  "projectId": "maktabat-dz",
+  "appId": "1:954579478936:web:91223872e056e382a823ed",
+  "storageBucket": "maktabat-dz.firebasestorage.app",
+  "apiKey": "AIzaSyDJ30MbY3_9t48wFQam4d4cweFUUU-eotM",
+  "authDomain": "maktabat-dz.firebaseapp.com",
+  "messagingSenderId": "954579478936",
+  "measurementId": "G-RPTH6T85C6",
+  "projectNumber": "954579478936",
+  "version": "2"
+}
